@@ -94,53 +94,6 @@ export function Navbar() {
         {/* ── Right: Desktop Actions ── */}
         <div className="hidden md:flex items-center gap-2.5">
 
-          {/* Language Selector */}
-          <div ref={langRef} className="relative">
-            <button
-              type="button"
-              id="lang-toggle"
-              onClick={() => setLangOpen(v => !v)}
-              className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#526059] bg-[#F7FAF8] hover:bg-[#EEF5F1] border border-[#DDE9E3] rounded-xl transition-all"
-              aria-haspopup="listbox"
-              aria-expanded={langOpen}
-            >
-              <Globe size={13} className="text-[#087F5B]" />
-              <span>{currentLang.native}</span>
-              <ChevronDown size={12} className={`transition-transform ${langOpen ? 'rotate-180' : ''}`} />
-            </button>
-
-            {langOpen && (
-              <div
-                className="absolute right-0 mt-2 w-38 bg-white rounded-xl shadow-lg border border-[#DDE9E3] py-1.5 z-50 animate-fade-in"
-                role="listbox"
-              >
-                {LANGUAGES.map(lang => (
-                  <button
-                    key={lang.code}
-                    type="button"
-                    role="option"
-                    aria-selected={selectedLang === lang.code}
-                    onClick={() => { setSelectedLang(lang.code); setLangOpen(false); }}
-                    className={`w-full text-left px-3.5 py-2 text-xs font-medium transition-colors flex items-center justify-between ${
-                      selectedLang === lang.code
-                        ? 'text-[#087F5B] bg-[#E8F7F0] font-semibold'
-                        : 'text-[#526059] hover:bg-[#F7FAF8]'
-                    }`}
-                  >
-                    <span>{lang.native}</span>
-                    <span className="text-[10px] text-[#8a9e96] uppercase">{lang.code}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* AI Ready Badge */}
-          <div className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#087F5B] bg-[#E8F7F0] border border-[#BDDECF] rounded-full">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
-            <span>AI Ready</span>
-          </div>
-
           {/* Primary CTA */}
           <Link
             to="/services"
@@ -192,27 +145,6 @@ export function Navbar() {
               );
             })}
           </nav>
-
-          {/* Mobile Language Selector */}
-          <div className="pt-2 border-t border-[#DDE9E3]">
-            <p className="text-xs font-semibold text-[#8a9e96] mb-2 px-1">Language</p>
-            <div className="grid grid-cols-3 gap-1.5">
-              {LANGUAGES.map(lang => (
-                <button
-                  key={lang.code}
-                  type="button"
-                  onClick={() => { setSelectedLang(lang.code); setMobileOpen(false); }}
-                  className={`px-2 py-1.5 text-xs rounded-lg font-medium text-center transition-colors ${
-                    selectedLang === lang.code
-                      ? 'bg-[#087F5B] text-white font-semibold'
-                      : 'bg-[#F7FAF8] text-[#526059] hover:bg-[#EEF5F1]'
-                  }`}
-                >
-                  {lang.native}
-                </button>
-              ))}
-            </div>
-          </div>
 
           <div className="pt-2">
             <Link
